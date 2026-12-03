@@ -1,0 +1,16 @@
+gitops:
+  git:
+    repository: https://github.com/swarm-deploy/deploy-examples.git
+    branch: main
+    auth:
+      type: none
+  sync:
+    mode: pull
+  stacks:
+    file: 01-basic/stacks.yaml
+
+web:
+  address: ":8080"
+
+healthServer:
+  address: ":8082"

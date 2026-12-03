@@ -1,0 +1,3 @@
+stacks:
+  - name: basic-whoami
+    composeFile: 01-basic/myapp.yaml
