@@ -6,6 +6,9 @@ Runnable and reference configurations for
 - [`01-basic`](./01-basic) starts a disposable single-node demo and deploys a
   public `whoami` workload from this repository without Git credentials or an
   API key.
+- [`03-node-journal`](./03-node-journal) documents the optional Node Journal
+  integration and shows how to keep its SQLite database on a dedicated local
+  disk.
 - [`04-assistant`](./04-assistant) contains a fuller configuration reference for
   the optional assistant, notifications, resource rotation, and related
   operational settings.

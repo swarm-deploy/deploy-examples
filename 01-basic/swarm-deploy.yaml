@@ -12,11 +12,5 @@ gitops:
 web:
   address: ":8080"
 
-# Optional: enable the Events tab on the Cluster page when Node Journal is
-# reachable on the same trusted overlay network.
-# cluster:
-#   journal:
-#     endpoint: node-journal:9090
-
 healthServer:
   address: ":8082"
