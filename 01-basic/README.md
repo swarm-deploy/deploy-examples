@@ -43,6 +43,21 @@ by your team and change `gitops.git.repository` and `gitops.git.branch` in
 `swarm-deploy.yaml`. That repository, rather than this demo repository, should
 be the authoritative desired state for your cluster.
 
+## Optional Node Journal
+
+If Node Journal is deployed on the same trusted overlay network, enable the
+Cluster page's Events tab with its gRPC endpoint:
+
+```yaml
+cluster:
+  journal:
+    endpoint: node-journal:9090
+```
+
+Omit the section when Node Journal is not installed. The integration is
+read-only and does not use a separate token, so do not expose this endpoint on
+an untrusted network.
+
 ## Externally managed replicas
 
 For a service whose replica count is controlled externally, configure Compose deploy
