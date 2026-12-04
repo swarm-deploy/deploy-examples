@@ -41,10 +41,11 @@ sudo blkid /dev/<device>
 ```
 
 Create the mount point and add the disk to `/etc/fstab` by UUID so the path is
-stable after reboot:
+stable after reboot. Keep the mount required: if it is skipped, Docker can write
+the database to the system disk through the underlying directory.
 
 ```fstab
-UUID=<uuid> /mount/node-journal ext4 defaults,nofail 0 2
+UUID=<uuid> /mount/node-journal ext4 defaults 0 2
 ```
 
 Then mount it and give the Node Journal container access. The image runs as
