@@ -101,7 +101,8 @@ assistant:
   model:
     # Chat model name.
     name: gpt-4o-mini
-    # Embeddings model name. Falls back to model.name when empty.
+    # Empty or omitted disables embeddings and keeps lexical service retrieval.
+    # Set an explicit embedding model supported by this provider for semantic retrieval.
     embeddingName: ""
     openai:
       # OpenAI-compatible API base URL.
