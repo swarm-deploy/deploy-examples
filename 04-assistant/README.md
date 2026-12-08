@@ -15,6 +15,18 @@ Your steps:
   `docker run --rm httpd:2.4-alpine htpasswd -nbB admin change-me | docker secret create basic.htpasswd -`
 - Run `docker stack deploy --with-registry-auth -c docker-compose.yaml swarm-deploy --detach=false`
 
+## Service retrieval
+
+The example uses `assistant.model.embeddingName: ""`: service context is retrieved lexically,
+without embedding-provider requests. Omitting the field has the same effect. To enable semantic
+retrieval, set an explicit embedding model supported by the configured OpenAI-compatible endpoint.
+An empty value no longer falls back to `assistant.model.name`; deployments that relied on that
+behavior must now set the embedding model explicitly.
+
+Disabling embeddings leaves the saved cache untouched and skips background embedding updates.
+After re-enabling and restarting, a valid cache can be reused. Missing or stale vectors keep
+retrieval lexical until service-catalog updates rebuild the affected entries.
+
 ## Check setup guidance on the configured model
 
 Use a fresh chat for each prompt and check the actual answer, including its opening paragraph.
