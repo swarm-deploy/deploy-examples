@@ -27,6 +27,30 @@ Disabling embeddings leaves the saved cache untouched and skips background embed
 After re-enabling and restarting, a valid cache can be reused. Missing or stale vectors keep
 retrieval lexical until service-catalog updates rebuild the affected entries.
 
+## Reasoning effort
+
+Set `assistant.model.openai.reasoningEffort` to `none`, `minimal`, `low`, `medium`,
+`high`, `xhigh`, or `max` when supported by the configured endpoint and model. For example:
+
+```yaml
+assistant:
+  model:
+    openai:
+      reasoningEffort: low
+```
+
+This fragment adds to the full configuration in `swarm-deploy.yaml`. The setting is forwarded
+as `reasoning_effort` in every assistant chat completion, including tool-loop calls,
+service-target resolution, and postmortem generation. Embedding requests do not receive it.
+The example leaves it empty, preserving the provider default. Omission has the same effect;
+`none` is an explicit value and differs from omission. Unknown values fail configuration
+validation when the assistant is enabled. Restart Swarm Deploy after changing the setting.
+
+Support for effort values, sampling parameters, token limits, and tool calling depends on the
+endpoint and model. This setting does not enable provider-specific thinking extensions or
+retry without the selected effort. It requires a Swarm Deploy version containing
+[the reasoning-effort implementation](https://github.com/swarm-deploy/swarm-deploy/pull/526).
+
 ## Check setup guidance on the configured model
 
 Use a fresh chat for each prompt and check the actual answer, including its opening paragraph.
