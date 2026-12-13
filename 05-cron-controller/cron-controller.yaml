@@ -1,0 +1,19 @@
+storage:
+  path: /data/cron-controller.sqlite
+  retentionDays: 90
+
+scheduler:
+  timezone: UTC
+  discoveryInterval: 30s
+  pollInterval: 2s
+
+healthServer:
+  address: ":8081"
+
+grpc:
+  listen: ":9443"
+  tls:
+    certFile: /run/secrets/cron-server.pem
+    keyFile: /run/secrets/cron-server.key
+    clientCAFile: /run/secrets/cron-ca.pem
+    clientDNSName: swarm-deploy

@@ -1,0 +1,7 @@
+cron:
+  endpoint: cron-controller:9443
+  tls:
+    serverName: cron-controller
+    caFile: /run/secrets/cron-ca.pem
+    certFile: /run/secrets/swarm-deploy-client.pem
+    keyFile: /run/secrets/swarm-deploy-client.key
