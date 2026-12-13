@@ -1,5 +1,6 @@
 cron:
   endpoint: cron-controller:9443
+  # Optional: omit tls for plaintext gRPC on an internal network, or set all fields for mTLS.
   tls:
     serverName: cron-controller
     caFile: /run/secrets/cron-ca.pem

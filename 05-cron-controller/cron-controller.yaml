@@ -12,6 +12,7 @@ healthServer:
 
 grpc:
   listen: ":9443"
+  # Optional: omit tls for plaintext gRPC on an internal network, or set all fields for mTLS.
   tls:
     certFile: /run/secrets/cron-server.pem
     keyFile: /run/secrets/cron-server.key

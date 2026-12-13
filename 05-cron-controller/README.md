@@ -2,20 +2,27 @@
 
 This reference enables the **Cron** UI page, HTTP API, and read-only Assistant
 tools in Swarm Deploy by connecting to an external
-[Cron Controller](https://github.com/swarm-deploy/cron-controller) over mutual
-TLS.
+[Cron Controller](https://github.com/swarm-deploy/cron-controller) over gRPC
+(plaintext on a trusted internal overlay network, or mutual TLS).
 
 ## Configuration
 
 Add the contents of [`swarm-deploy.yaml`](./swarm-deploy.yaml) to the Swarm
-Deploy configuration, and mount the CA certificate and Swarm Deploy client
-certificate/key as Docker secrets (`/run/secrets/cron-ca.pem`,
-`/run/secrets/swarm-deploy-client.pem`, `/run/secrets/swarm-deploy-client.key`).
-Omit `cron` (or leave `cron.endpoint` empty) to disable the integration.
+Deploy configuration. Omit `cron` (or leave `cron.endpoint` empty) to disable
+the integration.
 
-Do not commit private keys to Git. Provision separate client and server
-certificates with matching DNS SANs (`cron-controller` for the server,
-`swarm-deploy` for the client) and keep `9443` on an internal overlay network.
+Mutual TLS (`tls`) is optional:
+
+- **Plaintext on an internal overlay network:** omit `tls` from both
+  [`swarm-deploy.yaml`](./swarm-deploy.yaml) (`cron.tls`) and
+  [`cron-controller.yaml`](./cron-controller.yaml) (`grpc.tls`), and keep port
+  `9443` only on `cron-internal`.
+- **Mutual TLS:** set all four fields under `cron.tls` and `grpc.tls`, mount
+  the CA certificate and client/server certificates as Docker secrets
+  (`/run/secrets/cron-ca.pem`, `/run/secrets/swarm-deploy-client.pem`,
+  `/run/secrets/swarm-deploy-client.key`), and provision separate certificates
+  with matching DNS SANs (`cron-controller` for the server, `swarm-deploy` for
+  the client). Do not commit private keys to Git.
 
 ## Deploying Cron Controller and a scheduled service
 

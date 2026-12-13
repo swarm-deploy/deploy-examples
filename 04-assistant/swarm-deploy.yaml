@@ -206,6 +206,7 @@ releaseManagement:
   enabled: false
 
 # Optional Cron Controller integration (disabled when endpoint is empty).
+# Omit tls to connect over plaintext gRPC on a trusted internal network, or set all tls fields for mutual TLS.
 # cron:
 #   endpoint: cron-controller:9443
 #   tls:
