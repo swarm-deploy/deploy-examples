@@ -1,0 +1,55 @@
+services:
+  cron-controller:
+    image: ghcr.io/swarm-deploy/cron-controller:v0.1.0
+    command: ["-config", "/etc/cron-controller/config.yaml"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: /mount/cron-controller
+        target: /data
+    configs:
+      - source: cron_controller_config
+        target: /etc/cron-controller/config.yaml
+    secrets:
+      - cron-ca.pem
+      - cron-server.pem
+      - cron-server.key
+    networks:
+      - cron-internal
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+          - node.labels.cron-controller.data == true
+      update_config:
+        order: stop-first
+
+  nightly-backup:
+    image: postgres-backup:latest
+    deploy:
+      mode: replicated
+      replicas: 0
+      restart_policy:
+        condition: none
+      labels:
+        org.swarm-deploy.cron.schedule: "CRON_TZ=Europe/Moscow 0 0 * * *"
+        org.swarm-deploy.service.sync.policy.replicasManaged: "false"
+        org.swarm-deploy.service.sync.policy.selfHeal: "false"
+
+configs:
+  cron_controller_config:
+    file: ./cron-controller.yaml
+
+secrets:
+  cron-ca.pem:
+    external: true
+  cron-server.pem:
+    external: true
+  cron-server.key:
+    external: true
+
+networks:
+  cron-internal:
+    external: true

@@ -12,6 +12,9 @@ Runnable and reference configurations for
 - [`04-assistant`](./04-assistant) contains a fuller configuration reference for
   the optional assistant, notifications, resource rotation, and related
   operational settings.
+- [`05-cron-controller`](./05-cron-controller) documents the optional Cron
+  Controller integration (plaintext on an internal network or mutual TLS) and the
+  scheduled Swarm service contract.
 
 The repository is maintained by the Swarm Deploy project and is suitable as the
 desired-state source only for disposable demonstrations. For a permanent
