@@ -18,7 +18,7 @@ Your steps:
 ## Assistant storage
 
 By default, the assistant shares the main SQLite file. To give it its own file,
-uncomment `assistant.databasePath` in `swarm-deploy.yaml` and restart Swarm Deploy.
+uncomment the `database` block in `swarm-deploy.yaml` and restart Swarm Deploy.
 The example path is relative to the runtime configuration and uses the existing
 persistent volume. Each file keeps its own data.
 

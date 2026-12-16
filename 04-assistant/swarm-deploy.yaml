@@ -85,12 +85,15 @@ gitops:
       # Never remove generations younger than this age.
       minAge: 1h
 
+# Optional SQLite configuration for Swarm Deploy versions with dedicated assistant storage.
+# database:
+#   assistant:
+#     dsn: .swarm-deploy/assistant.sqlite
+
 # AI assistant settings.
 assistant:
   # Enable assistant API and UI.
   enabled: true
-  # Optional for Swarm Deploy versions with dedicated assistant storage.
-  # databasePath: .swarm-deploy/assistant.sqlite
   conversation:
     storage:
       inMemory:
