@@ -89,6 +89,8 @@ gitops:
 assistant:
   # Enable assistant API and UI.
   enabled: true
+  # Optional for Swarm Deploy versions with dedicated assistant storage.
+  # databasePath: .swarm-deploy/assistant.sqlite
   conversation:
     storage:
       inMemory:
