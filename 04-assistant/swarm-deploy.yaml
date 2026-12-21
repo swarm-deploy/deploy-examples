@@ -233,6 +233,17 @@ web:
   #     basic:
   #       htpasswdFile: /run/secrets/basic.htpasswd
 
+  # Alternatively, have the proxy overwrite X-Forwarded-User after authentication.
+  # Replace the examples with the direct proxy IPs or dedicated proxy subnets.
+  # Omitting trustedProxies or setting it to [] trusts every peer.
+  # security:
+  #   authentication:
+  #     authProxy:
+  #       loginHeader: X-Forwarded-User
+  #       trustedProxies:
+  #         - 192.0.2.10
+  #         - 2001:db8:1::/64
+
 # Dedicated health/metrics server.
 healthServer:
   # Health/metrics server listen address.
