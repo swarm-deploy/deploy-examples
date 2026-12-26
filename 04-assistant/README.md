@@ -1,64 +1,56 @@
-# Basic configuration example
+# Configure the AI assistant
 
-This example contains basic configurations for deploy public repositories.
-- `pull` mode
-- non-auth polling
-- init jobs (for secrets rotation)
-- UI and API on `8080` port (`GET /api/v1/stacks`, `POST /api/v1/sync`, `GET /api/v1/events`, `GET /api/v1/services`, `POST /api/v1/assistant/chat`)
-- event history persisted on disk with `event.history.capacity` limit
-- optional UI/API basic authentication via `web.security.authentication.basic.htpasswdFile`
-- optional AI assistant (`assistant.enabled`) with long-poll chat API
-- Health Server on `8082` port
+This is a reference for an existing installation. The Git URL, application
+images, chat IDs and webhook URL are placeholders. For a runnable first
+deployment, use [01-basic](../01-basic).
 
-Your steps:
-- Optional for UI/API auth: create htpasswd secret, for example
-  `docker run --rm httpd:2.4-alpine htpasswd -nbB admin change-me | docker secret create basic.htpasswd -`
-- Run `docker stack deploy --with-registry-auth -c docker-compose.yaml swarm-deploy --detach=false`
+## Add the assistant to your controller
 
-## Assistant storage
+1. Copy the `assistant` section from [swarm-deploy.yaml](./swarm-deploy.yaml).
+   Choose a model that supports tool calls and set its OpenAI-compatible
+   endpoint. The token must match that endpoint.
+2. Mount the token as `/run/secrets/openai_api_token` on the controller.
+   [docker-compose.yaml](./docker-compose.yaml) shows how to mount an existing
+   Swarm secret. Keep the token out of Git.
+3. Restrict access before exposing the UI. For Basic auth, enable the
+   `basic.htpasswd` secret in both places in Compose and the matching
+   `web.security` block in the runtime file. For a trusted proxy, enable only
+   the proxy block and replace the example addresses with your direct proxies.
+   See [authentication](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/authentication.md).
+4. Restart the controller with the updated configuration. Open the assistant
+   on a service page and ask “How many replicas are running?” Compare the
+   answer with `docker stack services <stack>`.
 
-By default, the assistant shares the main SQLite file. To give it its own file,
-uncomment the `database` block in `swarm-deploy.yaml` and restart Swarm Deploy.
-The example path is relative to the runtime configuration and uses the existing
-persistent volume. Each file keeps its own data.
+The example allows all registered tools with `tools: []`. To limit access,
+choose a [tool allowlist](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/assistant/configuration.md#tool-access).
 
-Use a Swarm Deploy version that includes [dedicated assistant storage](https://github.com/swarm-deploy/swarm-deploy/pull/480).
+## Optional settings
 
-## Service retrieval
+- **Storage.** Uncomment `database.assistant.dsn` to use the controller's
+  persistent volume for a separate SQLite file. A new file starts with empty
+  chats. [Existing data stays in its original file](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/operations/sqlite.md#change-the-assistant-file).
+- **Service search.** Empty or omitted `assistant.model.embeddingName` uses
+  lexical search without embedding requests. Set a supported embedding model
+  for semantic search. Disabling it preserves the cache.
+- **Reasoning.** Leave `assistant.model.openai.reasoningEffort` empty for the
+  provider default. Set a supported value such as `low` to override it.
+  `none` is an explicit choice. See [model settings](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/assistant/configuration.md#model-settings).
 
-The example uses `assistant.model.embeddingName: ""`: service context is retrieved lexically,
-without embedding-provider requests. Omitting the field has the same effect. To enable semantic
-retrieval, set an explicit embedding model supported by the configured OpenAI-compatible endpoint.
-An empty value no longer falls back to `assistant.model.name`; deployments that relied on that
-behavior must now set the embedding model explicitly.
+## Use the full reference
 
-Disabling embeddings leaves the saved cache untouched and skips background embedding updates.
-After re-enabling and restarting, a valid cache can be reused. Missing or stale vectors keep
-retrieval lexical until service-catalog updates rebuild the affected entries.
+If you use the controller stack as a starting point, label the manager
+`swarm-deploy.data=true` and set `gitops.git.repository` to your own repository.
+Configure the notification destinations and supply `telegram_bot_token`, or
+remove `notifications` and both references to the token in Compose.
 
-## Reasoning effort
+The example expects [stacks.yaml](./stacks.yaml), [networks.yaml](./networks.yaml)
+and [myapp.yaml](./myapp.yaml) at the root of that repository. Replace both
+API image references and provide the external `db_password` secret and
+`api_env` config. The migration runs before rollout and needs a reachable
+database. On a fresh stack, deploy Postgres first, then add the API service.
 
-Set `assistant.model.openai.reasoningEffort` to `none`, `minimal`, `low`, `medium`,
-`high`, `xhigh`, or `max` when supported by the configured endpoint and model. For example:
-
-```yaml
-assistant:
-  model:
-    openai:
-      reasoningEffort: low
-```
-
-This fragment adds to the full configuration in `swarm-deploy.yaml`. The setting is forwarded
-as `reasoning_effort` in every assistant chat completion, including tool-loop calls,
-service-target resolution, and postmortem generation. Embedding requests do not receive it.
-The example leaves it empty, preserving the provider default. Omission has the same effect;
-`none` is an explicit value and differs from omission. Unknown values fail configuration
-validation when the assistant is enabled. Restart Swarm Deploy after changing the setting.
-
-Support for effort values, sampling parameters, token limits, and tool calling depends on the
-endpoint and model. This setting does not enable provider-specific thinking extensions or
-retry without the selected effort. It requires a Swarm Deploy version containing
-[the reasoning-effort implementation](https://github.com/swarm-deploy/swarm-deploy/pull/526).
+The optional [application revision](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/release-management.md)
+identifies the commit used to build the API image.
 
 ## Check setup guidance on the configured model
 

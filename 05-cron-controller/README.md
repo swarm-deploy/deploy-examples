@@ -1,36 +1,49 @@
-# Cron Controller integration
+# Connect Cron Controller
 
-This reference enables the **Cron** UI page, HTTP API, and read-only Assistant
-tools in Swarm Deploy by connecting to an external
-[Cron Controller](https://github.com/swarm-deploy/cron-controller) over gRPC
-(plaintext on a trusted internal overlay network, or mutual TLS).
+Use this reference to show scheduled runs on the **Cron** page and make
+them available to the assistant. [Cron Controller](https://github.com/swarm-deploy/cron-controller)
+connects to a Swarm manager and exposes gRPC on a private overlay network.
 
-## Configuration
+## Connect the services
 
-Add the contents of [`swarm-deploy.yaml`](./swarm-deploy.yaml) to the Swarm
-Deploy configuration. Omit `cron` (or leave `cron.endpoint` empty) to disable
-the integration.
+1. Create the external overlay network `cron-internal` and attach both
+   controllers. Keep port `9443` private.
+2. Pin Cron Controller to one manager with the label `cron-controller.data=true`
+   and a writable local directory at `/mount/cron-controller`. Replace
+   `postgres-backup:latest` in [docker-compose.yaml](./docker-compose.yaml)
+   with your backup image before using the example.
+3. Mount [cron-controller.yaml](./cron-controller.yaml) on Cron Controller.
+   Merge [swarm-deploy.yaml](./swarm-deploy.yaml) into the swarm-deploy
+   runtime configuration. Choose the same transport on both sides.
 
-Mutual TLS (`tls`) is optional:
+**Mutual TLS** is configured in the example. Mount the following Docker
+secrets under `/run/secrets/`. Each certificate must include the indicated
+DNS name in its subject alternative names.
 
-- **Plaintext on an internal overlay network:** omit `tls` from both
-  [`swarm-deploy.yaml`](./swarm-deploy.yaml) (`cron.tls`) and
-  [`cron-controller.yaml`](./cron-controller.yaml) (`grpc.tls`), and keep port
-  `9443` only on `cron-internal`.
-- **Mutual TLS:** set all four fields under `cron.tls` and `grpc.tls`, mount
-  the CA certificate and client/server certificates as Docker secrets
-  (`/run/secrets/cron-ca.pem`, `/run/secrets/swarm-deploy-client.pem`,
-  `/run/secrets/swarm-deploy-client.key`), and provision separate certificates
-  with matching DNS SANs (`cron-controller` for the server, `swarm-deploy` for
-  the client). Do not commit private keys to Git.
+| Service | DNS name | Secrets |
+| --- | --- | --- |
+| Cron Controller | `cron-controller` | `cron-ca.pem`, `cron-server.pem`, `cron-server.key` |
+| swarm-deploy | `swarm-deploy` | `cron-ca.pem`, `swarm-deploy-client.pem`, `swarm-deploy-client.key` |
 
-## Deploying Cron Controller and a scheduled service
+For **plaintext** on a trusted network, remove both `grpc.tls` and `cron.tls`.
+Also remove the TLS secret mounts and declarations from Compose.
 
-See [`cron-controller.yaml`](./cron-controller.yaml) and
-[`docker-compose.yaml`](./docker-compose.yaml) for:
+## Let the scheduler control replicas
 
-- Pinning Cron Controller to a dedicated Swarm manager node with local SQLite
-  storage and `stop-first` updates.
-- Defining a scheduled Swarm service with `replicas: 0`, explicit
-  `restart_policy.condition: none`, `org.swarm-deploy.cron.schedule`, and
-  `replicasManaged: "false"` / `selfHeal: "false"` when managed by Swarm Deploy.
+The `nightly-backup` service starts at zero replicas. Cron Controller starts
+the task at midnight in Moscow. The restart condition `none` keeps Swarm
+from repeating it after it exits.
+
+When swarm-deploy manages the service, keep both deploy labels from
+[docker-compose.yaml](./docker-compose.yaml).
+
+- `org.swarm-deploy.service.sync.policy.replicasManaged: "false"` gives the
+  scheduler control over replicas during deployments and suppresses replica
+  drift alerts. Setting only `selfHeal.replicas: "false"` suppresses replica
+  drift detection but leaves deployment ownership with swarm-deploy.
+- `org.swarm-deploy.service.sync.policy.selfHeal: "false"` disables automatic
+  repair. A missing service can still be reported.
+
+After sync, open **Cron** and look for `nightly-backup`. Check the run history
+after the scheduled time. See [replica ownership](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/drift.md#replica-ownership-during-deployments)
+for updates during an active run.
