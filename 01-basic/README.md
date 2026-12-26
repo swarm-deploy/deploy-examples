@@ -64,3 +64,25 @@ Replica drift detection stays enabled by default. Missing services are still rep
 drift events and alerts. See
 [drift configuration](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/drift.md)
 for policy precedence and scheduled-service recommendations.
+
+### Optional service hardening
+
+After upgrading the controller to a build that supports `security_opt`, you
+can prevent processes from gaining privileges when executing another program.
+In your own copy of this demo, use the following `myapp.yaml` on Linux.
+Keep the original file when running the pinned demo version.
+
+```yaml
+services:
+  whoami:
+    image: traefik/whoami:v1.11.0
+    security_opt: [no-new-privileges]
+```
+
+After synchronization, check the deployed service.
+
+```sh
+docker service inspect basic-whoami_whoami --format '{{.Spec.TaskTemplate.ContainerSpec.Privileges.NoNewPrivileges}}'
+```
+
+The expected result is `true`.
