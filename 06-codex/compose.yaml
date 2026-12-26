@@ -1,0 +1,21 @@
+services:
+  codex:
+    image: registry.example.com/codex-swarm:0.177.1-1
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges
+      - seccomp=./codex-seccomp.json
+      - apparmor=unconfined
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /home/node:size=128m,mode=1777
+      - /workspace:size=128m,mode=1777
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.codex-sandbox == true
+      restart_policy:
+        condition: none
