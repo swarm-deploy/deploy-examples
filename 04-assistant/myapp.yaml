@@ -6,7 +6,8 @@ services:
     x-swarm-deploy-release:
       source: github
       external_id: acme/api@1.12.0
-      revision: 8fa3b29c
+      # Uncomment with a controller that supports application revisions. 0.16.16 rejects this field.
+      # revision: "8fa3b29c"
       author: github-actions[bot]
       body: Add pagination to the orders API.
     ports:
