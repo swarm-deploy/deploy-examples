@@ -13,6 +13,9 @@ The integration is optional and read-only. Node Journal does not provide
 authentication or TLS in this version, and Swarm Deploy does not send a separate
 token. Omit `cluster.journal` when Node Journal is not installed.
 
+After restarting Swarm Deploy, open **Cluster → Events** and check for a
+recent event from a node that reports to this journal.
+
 ## Store SQLite on a dedicated disk
 
 Node Journal supports one `all`-mode replica with SQLite on a local persistent
@@ -69,7 +72,7 @@ labeled node:
 ```yaml
 services:
   node-journal:
-    image: swarmdeployorg/node-journal:v0.1.0
+    image: swarmdeployorg/node-journal:0.1.0
     volumes:
       - type: bind
         source: /mount/node-journal

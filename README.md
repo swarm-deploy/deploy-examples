@@ -1,29 +1,26 @@
 # Swarm Deploy examples
 
-Runnable and reference configurations for
-[Swarm Deploy](https://github.com/swarm-deploy/swarm-deploy).
+Start with [**01-basic**](./01-basic) to deploy one `whoami` service on a
+disposable Swarm manager, check the first Git sync and remove the stacks.
+No Git credentials, secrets or model API key are required.
 
-- [`01-basic`](./01-basic) starts a disposable single-node demo and deploys a
-  public `whoami` workload from this repository without Git credentials or an
-  API key.
-- [`02-service-security`](./02-service-security) shows how to prevent privilege
-  gains on Linux with a compatible controller and Docker API.
-- [`03-node-journal`](./03-node-journal) documents the optional Node Journal
-  integration and shows how to keep its SQLite database on a dedicated local
-  disk.
-- [`04-assistant`](./04-assistant) contains a fuller configuration reference for
-  the optional assistant, notifications, resource rotation, and related
-  operational settings.
-- [`05-cron-controller`](./05-cron-controller) documents the optional Cron
-  Controller integration (plaintext on an internal network or mutual TLS) and the
-  scheduled Swarm service contract.
+The other examples are references. Copy the parts you need into your own
+[Swarm Deploy](https://github.com/swarm-deploy/swarm-deploy) installation.
 
-The repository is maintained by the Swarm Deploy project and is suitable as the
-desired-state source only for disposable demonstrations. For a permanent
-installation, copy the required manifests into a repository owned by your team
-and configure that repository as the authoritative GitOps source.
+| Task | Example |
+| --- | --- |
+| Prevent privilege gains with `security_opt` on Linux | [02-service-security](./02-service-security) |
+| Show node events and store the journal on a local disk | [03-node-journal](./03-node-journal) |
+| Configure the assistant, its model, authentication and storage | [04-assistant](./04-assistant) |
+| Connect Cron Controller and let it manage scheduled replicas | [05-cron-controller](./05-cron-controller) |
 
-For development and integration testing of the current Swarm Deploy checkout,
-use the
-[`testenv`](https://github.com/swarm-deploy/swarm-deploy/tree/master/testenv)
-from the main repository.
+Only use this public repository as a GitOps source for the disposable demo.
+For a permanent installation, point the controller at a repository your team
+controls. To test local changes to swarm-deploy, use
+[testenv](https://github.com/swarm-deploy/swarm-deploy/tree/master/testenv).
+
+## Adding an example
+
+Keep `01-basic` limited to the first deployment. Put optional settings such
+as `security_opt` in the relevant reference, even if the addition is only a
+comment or a README snippet. See [contribution rules](./AGENTS.md).

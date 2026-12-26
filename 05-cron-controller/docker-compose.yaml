@@ -1,6 +1,6 @@
 services:
   cron-controller:
-    image: ghcr.io/swarm-deploy/cron-controller:v0.1.0
+    image: swarmdeployorg/cron-controller:0.1.0
     command: ["-config", "/etc/cron-controller/config.yaml"]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

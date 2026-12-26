@@ -85,7 +85,7 @@ gitops:
       # Never remove generations younger than this age.
       minAge: 1h
 
-# Optional SQLite configuration for Swarm Deploy versions with dedicated assistant storage.
+# Use a separate SQLite file for assistant data. Existing chats stay in the original file.
 # database:
 #   assistant:
 #     dsn: .swarm-deploy/assistant.sqlite
@@ -97,15 +97,15 @@ assistant:
   conversation:
     storage:
       inMemory:
-        # Dialog retention in in-memory storage.
+        # In-memory context lifetime. Persisted chat history uses SQLite.
         ttl: 1h
   # Allowed tool list. Empty means all built-in tools.
   tools: []
   # Extra project-specific prompt.
   systemPrompt: ""
   model:
-    # Chat model name.
-    name: gpt-4o-mini
+    # Replace with a tool-calling model available at your endpoint.
+    name: Qwen/Qwen3-Coder-Next
     # Empty or omitted disables embeddings and keeps lexical service retrieval.
     # Set an explicit embedding model supported by this provider for semantic retrieval.
     embeddingName: ""

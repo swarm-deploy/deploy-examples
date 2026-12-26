@@ -1,3 +1,7 @@
+> **Архивные заметки об эксперименте.** Ссылки на код закреплены за v0.16.2.
+> Для настройки текущей версии см. [пример](./README.md) и
+> [руководство по ассистенту](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/assistant.md).
+
 # Цель
 
 Создать ассистента, который будет помогать девопсу/разработчику с деплоем приложений в Docker Swarm, а также дебагом.
@@ -65,16 +69,16 @@ assistant:
 - Защита от Prompt Injection
 
 Промпты находятся в:
-[internal/modules/assistant/prompts](https://github.com/swarm-deploy/swarm-deploy/tree/master/internal/modules/assistant/prompts)
+[internal/modules/assistant/prompts](https://github.com/swarm-deploy/swarm-deploy/tree/v0.16.2/internal/modules/assistant/prompts)
 При сборке образа, промпт грузится в память приложения. Промпт также можно дополнить правилами конкретного проекта/окружения.
 
 Также реализована защита от иньъекций регулярками:
-[internal/modules/assistant/guard/injection.go](https://github.com/swarm-deploy/swarm-deploy/blob/master/internal/modules/assistant/guard/injection.go)
+[internal/modules/assistant/guard/injection.go](https://github.com/swarm-deploy/swarm-deploy/blob/v0.16.2/internal/modules/assistant/guard/injection.go)
 
 # LangGraph
 
 Граф находится в:
-[internal/modules/assistant/graph.go](https://github.com/swarm-deploy/swarm-deploy/blob/master/internal/modules/assistant/graph.go)
+[internal/modules/assistant/graph.go](https://github.com/swarm-deploy/swarm-deploy/blob/v0.16.2/internal/modules/assistant/graph.go)
 
 Узлы графа:
 - `guard` — проверка пользовательского сообщения на Prompt Injection
@@ -122,7 +126,7 @@ flowchart TD
 - Веб-маршруты достаются из переменных окружения в коде.
 
 Работа с RAG находится в:
-[internal/modules/assistant/rag](https://github.com/swarm-deploy/swarm-deploy/tree/master/internal/modules/assistant/rag)
+[internal/modules/assistant/rag](https://github.com/swarm-deploy/swarm-deploy/tree/v0.16.2/internal/modules/assistant/rag)
 
 RAG строится после деплоя сервисов.
 
@@ -137,7 +141,7 @@ RAG строится после деплоя сервисов.
 - `deployment_list`, `deployment_get` — Просмотр попыток деплоя, безопасной диагностики и замаскированных семантических изменений
 - `swarm_node_list` — Просмотр списка узлов в кластере. Не стал делать RAG, потому что всегда нужно видеть актуальное состояние ноды
 - `service_webroute_ping` — Пинг веб-маршрутов сервиса. Инструмент просто отправляет запросы на урлы, по которым отвечает контейнер за reverse proxy.
-- `tls_certificate_check` — Проверка TLS-сертификата указанного хоста и порта, срока действия, имени и доверия к цепочке. [Контракт и примеры](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/assistant.md#tls-certificate-checks)
+- `tls_certificate_check` — Проверка TLS-сертификата указанного хоста и порта, срока действия, имени и доверия к цепочке. [Контракт и примеры](https://github.com/swarm-deploy/swarm-deploy/blob/v0.16.2/docs/assistant.md#tls-certificate-checks)
 - `assistant_prompt_injection_report` — Сообщения о попытке Prompt Injection. В системном промпте модели определено поведение для определения инъекции, и дана установка вызывать MCP.
 - `deploy_sync_trigger` — Выполнение деплоев. В этом инструменте деплой - это по сути `git pull` + применение сервисов через Docker API
 - `service_replicas_set` — Изменение количества реплик сервиса
@@ -150,14 +154,14 @@ RAG строится после деплоя сервисов.
 - `docker_secret_list` — Получение списка секретов Docker Swarm
 
 Инструменты находятся в:
-[internal/modules/assistant/tools](https://github.com/swarm-deploy/swarm-deploy/tree/master/internal/modules/assistant/tools)
+[internal/modules/assistant/tools](https://github.com/swarm-deploy/swarm-deploy/tree/v0.16.2/internal/modules/assistant/tools)
 
 # История диалогов
 
 История диалогов хранится в памяти приложения. Устаревшие диалоги очищаются по расписанию, заданному в конфигурации, по умолчанию: час.
 
 Реализация находится в:
-[internal/modules/assistant/conversation/storage_inmemory.go](https://github.com/swarm-deploy/swarm-deploy/blob/master/internal/modules/assistant/conversation/storage_inmemory.go)
+[internal/modules/assistant/conversation/storage_inmemory.go](https://github.com/swarm-deploy/swarm-deploy/blob/v0.16.2/internal/modules/assistant/conversation/storage_inmemory.go)
 
 # Аудит
 
@@ -214,11 +218,11 @@ notifications:
 
 Также в проекте есть общие метрики на количество событий. Здесь смотрим на события Prompt Injection.
 
-- Метрики для MCP: [internal/metrics/mcp.go](https://github.com/swarm-deploy/swarm-deploy/blob/master/internal/metrics/mcp.go)
-- Метрики для RAG: [internal/metrics/assistant.go](https://github.com/swarm-deploy/swarm-deploy/blob/master/internal/metrics/assistant.go)
-- Конфигурации для Prometheus/Grafana: [monitoring](https://github.com/swarm-deploy/swarm-deploy/tree/master/monitoring)
+- Метрики для MCP: [internal/metrics/mcp.go](https://github.com/swarm-deploy/swarm-deploy/blob/v0.16.2/internal/metrics/mcp.go)
+- Метрики для RAG: [internal/metrics/assistant.go](https://github.com/swarm-deploy/swarm-deploy/blob/v0.16.2/internal/metrics/assistant.go)
+- Конфигурации для Prometheus/Grafana: [monitoring](https://github.com/swarm-deploy/swarm-deploy/tree/v0.16.2/monitoring)
 
 Пример реального дашборда
 
-![](https://raw.githubusercontent.com/swarm-deploy/swarm-deploy/master/monitoring/example_1.png)
-![](https://raw.githubusercontent.com/swarm-deploy/swarm-deploy/master/monitoring/example_2.png)
+![](https://raw.githubusercontent.com/swarm-deploy/swarm-deploy/v0.16.2/monitoring/example_1.png)
+![](https://raw.githubusercontent.com/swarm-deploy/swarm-deploy/v0.16.2/monitoring/example_2.png)
