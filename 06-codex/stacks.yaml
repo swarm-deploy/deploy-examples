@@ -1,0 +1,3 @@
+stacks:
+  - name: codex-demo
+    composeFile: 06-codex/compose.yaml

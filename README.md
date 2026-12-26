@@ -13,6 +13,7 @@ The other examples are references. Copy the parts you need into your own
 | Show node events and store the journal on a local disk | [03-node-journal](./03-node-journal) |
 | Configure the assistant, its model, authentication and storage | [04-assistant](./04-assistant) |
 | Connect Cron Controller and let it manage scheduled replicas | [05-cron-controller](./05-cron-controller) |
+| Run Codex CLI with bubblewrap in Docker Swarm | [06-codex](./06-codex) |
 
 Only use this public repository as a GitOps source for the disposable demo.
 For a permanent installation, point the controller at a repository your team
