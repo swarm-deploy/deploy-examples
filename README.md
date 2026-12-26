@@ -6,6 +6,8 @@ Runnable and reference configurations for
 - [`01-basic`](./01-basic) starts a disposable single-node demo and deploys a
   public `whoami` workload from this repository without Git credentials or an
   API key.
+- [`02-service-security`](./02-service-security) shows how to prevent privilege
+  gains on Linux with a compatible controller and Docker API.
 - [`03-node-journal`](./03-node-journal) documents the optional Node Journal
   integration and shows how to keep its SQLite database on a dedicated local
   disk.
