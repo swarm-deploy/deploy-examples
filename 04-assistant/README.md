@@ -15,6 +15,15 @@ Your steps:
   `docker run --rm httpd:2.4-alpine htpasswd -nbB admin change-me | docker secret create basic.htpasswd -`
 - Run `docker stack deploy --with-registry-auth -c docker-compose.yaml swarm-deploy --detach=false`
 
+## Assistant storage
+
+By default, the assistant shares the main SQLite file. To give it its own file,
+uncomment the `database` block in `swarm-deploy.yaml` and restart Swarm Deploy.
+The example path is relative to the runtime configuration and uses the existing
+persistent volume. Each file keeps its own data.
+
+Use a Swarm Deploy version that includes [dedicated assistant storage](https://github.com/swarm-deploy/swarm-deploy/pull/480).
+
 ## Service retrieval
 
 The example uses `assistant.model.embeddingName: ""`: service context is retrieved lexically,
