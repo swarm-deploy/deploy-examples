@@ -872,6 +872,7 @@
 			}
 		},
 		{
+			"comment": "Swarm Deploy modified Moby's default seccomp profile v0.2.3 by adding the final 16 rules, starting here, for Codex's bubblewrap sandbox.",
 			"names": [
 				"clone"
 			],
