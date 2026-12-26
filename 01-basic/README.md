@@ -67,8 +67,11 @@ for policy precedence and scheduled-service recommendations.
 
 ### Optional service hardening
 
-After upgrading the controller to a build that supports `security_opt`, you
-can prevent processes from gaining privileges when executing another program.
+To prevent processes from gaining privileges when executing another program,
+use a controller that supports `security_opt` and Docker Engine API 1.44 or
+later (Docker Engine 25+). If you set `DOCKER_API_VERSION` on the controller,
+check that it is at least 1.44.
+
 In your own copy of this demo, use the following `myapp.yaml` on Linux.
 Keep the original file when running the pinned demo version.
 
