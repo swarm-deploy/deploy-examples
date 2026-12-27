@@ -16,6 +16,27 @@ token. Omit `cluster.journal` when Node Journal is not installed.
 After restarting Swarm Deploy, open **Cluster → Events** and check for a
 recent event from a node that reports to this journal.
 
+## Set volume scan intervals
+
+For an existing [Node Agent Storage setup](https://github.com/swarm-deploy/node-agent#storage),
+use Node Journal 0.3.0 or later with resource metrics enabled and an agent
+build that supports configurable volume scans. Node Agent 0.3.0 ignores these
+settings.
+
+Copy either or both entries into the `environment` block of the `node-agent`
+service and redeploy the agent.
+
+```yaml
+NODE_AGENT_STORAGE_ACTIVE_SCAN_INTERVAL: "5m"
+NODE_AGENT_STORAGE_INACTIVE_SCAN_INTERVAL: "1h30m"
+```
+
+The defaults are `20m` for volumes used by running containers and `8h` for
+volumes with only stopped containers or no attachments. Use positive durations.
+Check successive size measurement times in **Cluster → Storage** on a controller
+with Storage support. The inventory refreshes independently, and slow scans
+can extend the interval.
+
 ## Store SQLite on a dedicated disk
 
 Node Journal supports one `all`-mode replica with SQLite on a local persistent
