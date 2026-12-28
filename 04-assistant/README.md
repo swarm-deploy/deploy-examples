@@ -54,10 +54,11 @@ integrations:
 
 Ask the assistant to list OpenTelemetry services and inspect a known trace ID.
 If you restrict `assistant.tools`, allow `trace_service_list`,
-`trace_operation_list`, `trace_search` and `trace_get` as needed, and keep
-`tool_load` available. A Swarm service name can differ from the OpenTelemetry
-name. For a log-to-trace lookup, include the trace ID in structured application
-logs. MCP is optional. Removing the endpoint disables reads after restart and
+`trace_operation_list`, `trace_search` and `trace_get` as needed. The assistant
+supplies `tool_load` automatically. For a log-to-trace lookup, also allow
+`service_logs_get` or `task_logs_get` and include `trace_id` in structured
+application logs. A Swarm service name can differ from the OpenTelemetry name.
+MCP is optional. Removing the endpoint disables reads after restart and
 leaves `system.tracing` export and sampling unchanged.
 
 ## Use the full reference
