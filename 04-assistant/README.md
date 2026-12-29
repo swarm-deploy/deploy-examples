@@ -52,7 +52,12 @@ integrations:
     endpoint: trace-explorer:9090
 ```
 
+For a stack-prefixed service, use its network name such as
+`infra_trace-explorer:9090`. Trace tool arguments and results are stored in
+chat history. Recorded payloads, including SQL and headers, can reach the model.
+
 Ask the assistant to list OpenTelemetry services and inspect a known trace ID.
+Then ask for the SQL or events of that span without repeating the IDs.
 If you restrict `assistant.tools`, allow `trace_service_list`,
 `trace_operation_list`, `trace_search` and `trace_get` as needed. The assistant
 supplies `tool_load` automatically. For a log-to-trace lookup, also allow
