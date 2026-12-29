@@ -36,6 +36,36 @@ choose a [tool allowlist](https://github.com/swarm-deploy/swarm-deploy/blob/mast
   provider default. Set a supported value such as `low` to override it.
   `none` is an explicit choice. See [model settings](https://github.com/swarm-deploy/swarm-deploy/blob/master/docs/assistant/configuration.md#model-settings).
 
+## Read traces from the assistant
+
+The pinned controller 0.16.16 has no trace reader. Keep the example as shipped
+until you use a build with `integrations.traceExplorer`. Run
+[Trace Explorer](https://github.com/swarm-deploy/trace-explorer) with access
+to your trace store on a trusted private network shared with the controller.
+Keep the gRPC port private because programmatic clients can read raw traces.
+
+Add this top-level block to the controller configuration and restart it.
+
+```yaml
+integrations:
+  traceExplorer:
+    endpoint: trace-explorer:9090
+```
+
+For a stack-prefixed service, use its network name such as
+`infra_trace-explorer:9090`. Trace tool arguments and results are stored in
+chat history. Recorded payloads, including SQL and headers, can reach the model.
+
+Ask the assistant to list OpenTelemetry services and inspect a known trace ID.
+Then ask for the SQL or events of that span without repeating the IDs.
+If you restrict `assistant.tools`, allow `trace_service_list`,
+`trace_operation_list`, `trace_search` and `trace_get` as needed. The assistant
+supplies `tool_load` automatically. For a log-to-trace lookup, also allow
+`service_logs_get` or `service_task_logs_get` and include `trace_id` in structured
+application logs. A Swarm service name can differ from the OpenTelemetry name.
+MCP is optional. Removing the endpoint disables reads after restart and
+leaves `system.tracing` export and sampling unchanged.
+
 ## Use the full reference
 
 If you use the controller stack as a starting point, label the manager
